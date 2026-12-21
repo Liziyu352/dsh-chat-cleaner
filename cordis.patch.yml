@@ -1,0 +1,19 @@
+# 把 chat-cleaner 入口插进任何列出本 bundle 的 profile。
+- insert:
+    - id: chat-cleaner
+      name: dsh-chat-cleaner
+      config:
+        # 清理代理默认使用的 provider。留空 = 跟随宿主 agent-default-model 的 provider。
+        provider: ''
+        # 默认 model。留空 = 跟随宿主 agent-default-model 的 model。
+        model: ''
+        # 清理循环的最大轮数（防止模型无限打转）。
+        maxTurns: 24
+        # 二次确认 token 的有效期（分钟），过期必须重新发起。
+        confirmTtlMinutes: 15
+        # 界面默认预演模式：true 时变更类工具只返回计划不落盘。
+        dryRunDefault: false
+        # 备份保留天数，0 = 永久保留。
+        backupRetentionDays: 0
+        # 匿名访问 API：仅限本机隔离测试，生产保持 false。
+        anonymousApi: false

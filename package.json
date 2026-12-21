@@ -1,0 +1,69 @@
+{
+  "name": "dsh-chat-cleaner",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "LLM 驱动的 DSH 会话清理器：让决策模型按需读取会话/工作区并做归档、移动、合并、删除。任何变更先落备份，delete/merge 需二次确认，读取端强制 grep/范围分页以省 token。",
+  "license": "MIT",
+  "author": "Liziyu352",
+  "homepage": "https://github.com/Liziyu352/dsh-chat-cleaner#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Liziyu352/dsh-chat-cleaner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Liziyu352/dsh-chat-cleaner/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek-harness-plugin",
+    "deepseek-harness-plugins",
+    "session",
+    "cleanup",
+    "housekeeping",
+    "workspace",
+    "archive",
+    "agent",
+    "llm"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.3.0-0 <0.4.0"
+  },
+  "scripts": {
+    "test": "node test/run.mjs",
+    "check": "node --check lib/index.js && node --check lib/store.js && node --check lib/textproc.js && node --check lib/workspace.js && node --check lib/cache.js && node --check lib/confirm.js && node --check lib/mutate.js && node --check lib/tools.js && node --check lib/agent.js && node --check lib/prompt.js && node --check lib/routes.js && node --check client.js"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "docs",
+    "test",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  }
+}

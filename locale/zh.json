@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "会话清理器",
+    "description": "LLM 驱动的 DSH 会话清理：按需读取会话与工作区，先缓存后操作，删除/合并二次确认，grep/范围读取省 token。",
+    "detail": "README.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Chat Cleaner",
+    "description": "LLM-driven DSH session cleanup: read on demand, cache before mutation, double-confirm delete/merge, grep/range reads.",
+    "detail": "README.md"
+  }
+}
