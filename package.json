@@ -1,6 +1,6 @@
 {
   "name": "dsh-chat-cleaner",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "LLM 驱动的 DSH 会话清理器：让决策模型按需读取会话/工作区并做归档、移动、合并、删除。任何变更先落备份，delete/merge 需二次确认，读取端强制 grep/范围分页以省 token。",
   "license": "MIT",

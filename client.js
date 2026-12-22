@@ -17,6 +17,12 @@ window.__ModuleLoader__.load({
     const API = '/api/dsh-chat-cleaner'
     const NS = 'dsh-chat-cleaner'
 
+    // slot 框架按 locale 命名空间取展示文案；不注册词典条目可能整条不渲染（session-manager 同款做法）。
+    const dict = {
+      zh: { title: '会话清理', section: '会话清理', intro: '让决策模型按需读取会话与工作区，先备份后操作，删除/合并二次确认。' },
+      en: { title: 'Chat Cleaner', section: 'Chat Cleaner', intro: 'LLM-driven session cleanup: cache before mutation, double-confirm delete/merge.' },
+    }
+
     async function api(path, options) {
       const res = await fetch(API + path, { headers: { 'content-type': 'application/json' }, ...options })
       const text = await res.text()
@@ -173,7 +179,13 @@ window.__ModuleLoader__.load({
 
     /** 客户端模块上下文的 apply：把面板挂进设置页的插件条目 slot。 */
     function apply(ctx) {
-      ctx.slots.inject('settings.plugin.item', () => ctx.slots.register({
+      // inject 列表保证了 slots/locale 在场；但加载器对未注入服务的属性访问是「抛错」
+      // 而不是返回 undefined（页面同步横幅的来源），所以必须 try/catch 降级。
+      let slots = null
+      try { slots = ctx?.slots ?? null } catch { slots = null }
+      if (!slots) return
+      try { ctx.effect(() => ctx.locale.register(NS, dict), 'chat-cleaner: dictionaries') } catch { /* locale 服务异常不阻塞面板 */ }
+      slots.inject('settings.plugin.item', () => slots.register({
         name: 'settings.plugin.item',
         id: 'chat-cleaner-settings',
         key: 'dsh-chat-cleaner',
@@ -185,7 +197,7 @@ window.__ModuleLoader__.load({
 
     const module = { exports: {} }
     module.exports.name = 'dsh-chat-cleaner'
-    module.exports.inject = []
+    // 客户端服务声明：没有 slots 就挂不上设置页条目（首版写 [] 导致面板失踪，2026-12-22 修复）。
     module.exports.apply = apply
     return module.exports
   },

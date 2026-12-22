@@ -17,3 +17,5 @@
         backupRetentionDays: 0
         # 匿名访问 API：仅限本机隔离测试，生产保持 false。
         anonymousApi: false
+        # 把 15 个工具写进 ops-ptc 的 host 目录（surface lock 下唯一可达通道）。
+        opsCatalog: true

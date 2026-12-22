@@ -39,3 +39,10 @@
 - 为什么：移动不是删除，原目录只是换了位置；rename 回原 slug 是无损的。
 - 代价：目标已存在同名目录时会抛错（正常情况不可能，因为 sessionId
   全局唯一性在 resolveSession 已保证）。
+
+## H6 插件启动时自动配置 dsh-ops 的 ops-ptc.toolIndexFile
+- 位置：lib/ops-catalog.js ensureOpsCatalog + lib/index.js apply()。
+- 做了什么：写自己的目录文件（catalogs/dsh-chat-cleaner.json），并仅在 dsh-ops 的 toolIndexFile 未配置时用 settings.update('dsh-ops', …) 指向它。
+- 为什么：ops-ptc 预设的 surface lock 会隐藏无目录条目的第三方 host 工具，目录条目是文档明说的唯一重新可达通道；settings.update 正是 dsh-ops 官方向导（wizard-actions.js configureRow）使用的同一公开机制，且只在「未配置」时写入。
+- 代价：动到另一个插件的配置命名空间；已配置成别的文件时绝不抢占，只提示合并。
+- 被否决：让用户手改 YAML（违背「装好即用」）；把工具改挂成 /api 端点绕过工具面（绕开宿主权限边界，诊断报告明确不建议）。

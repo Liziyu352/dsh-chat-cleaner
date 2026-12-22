@@ -51,6 +51,13 @@ dsh plugin --profile <你的profile> add link:/home/liziyu352/deepseek-chat-clea
 - 恢复：`restore_backup` 会先把当前状态再备份一次（pre_restore），然后按 manifest 逆向回放；
 - 默认永久保留（backupRetentionDays=0），可在设置里改成按天数清理。
 
+
+## ops-ptc 预设下的工具可见性
+
+profile 若把默认 agent 预设设为 ops-ptc，dsh-ops 的 surface lock 会把所有「没有 v2 目录条目的第三方 host 工具」从模型工具面隐藏（该预设的设计，见 dsh-ops docs/动态工具目录.md）。本插件默认开启 opsCatalog: true：启动时把 15 个工具写成 v2 host 目录（~/.dsh/catalogs/dsh-chat-cleaner.json），并在 ops-ptc.toolIndexFile 未配置时自动指向它。之后模型需要先用 ops_discover_tool 查询「chat-cleaner」选中条目，下一个模型步骤即可调用。
+
+若你已把 toolIndexFile 配置成别的文件，本插件不会抢——请把 catalogs/dsh-chat-cleaner.json 的条目手工并进去。/api/dsh-chat-cleaner/config 的 catalog 字段显示当前状态。
+
 ## 已知限制
 - 会话文件读取按 DSH v4 JSONL/zstd 格式实现（lib/store.js）。DSH 未来若改格式需要跟进；
 - 活会话保护是启发式（live 探测 + 2 分钟 mtime），刚结束的会话可能被跳过——宁可漏杀不可误伤；
